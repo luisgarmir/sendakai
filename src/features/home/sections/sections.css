@@ -1,0 +1,24 @@
+.media { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+.media--tall { aspect-ratio: 1; }
+.media--wide { aspect-ratio: 21 / 9; margin-block: var(--space-4) var(--space-5); }
+.media--step { aspect-ratio: 16 / 9; margin-bottom: var(--space-3); }
+
+.split--top { align-items: start; }
+.statement { max-width: 24ch; }
+
+.pillars {
+  margin-top: var(--space-4);
+  border-top: 2px solid var(--navy);
+  font: 500 1.25rem var(--font-display);
+}
+
+.pillars li { padding-block: 0.9rem; border-bottom: 1px solid var(--line); }
+
+.team { margin-top: var(--space-5); }
+.team li { border-top: 2px solid var(--navy); padding-top: var(--space-3); }
+
+.steps { margin-top: var(--space-5); }
+
+@media (max-width: 56rem) {
+  .media--wide { aspect-ratio: 4 / 3; }
+}

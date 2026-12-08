@@ -1,0 +1,56 @@
+.method { background: var(--navy); }
+.method__layout { align-items: start; }
+.method__intro { position: sticky; top: calc(var(--header-h) + var(--space-5)); }
+.method__intro p { color: var(--on-dark-muted); }
+.method__intro .lead { color: var(--white); }
+
+/* La senda: la línea se pinta de cobre conforme se avanza */
+.route {
+  --progress: 1;
+  position: relative;
+}
+
+.route::before,
+.route::after {
+  content: '';
+  position: absolute;
+  left: 0.6rem;
+  top: 2.25rem;
+  bottom: 2.25rem;
+  width: 4px;
+  background: rgb(255 255 255 / 0.16);
+}
+
+.route::after {
+  background: var(--copper);
+  transform: scaleY(var(--progress));
+  transform-origin: top;
+}
+
+.route li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 4.5rem;
+  padding-left: 3.25rem;
+  font: 500 clamp(1.25rem, 2.2vw, 1.75rem) / 1.25 var(--font-display);
+}
+
+/* Cada hito tiene la forma de losa inclinada del isotipo */
+.route li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  z-index: 1;
+  width: 1.5rem;
+  height: 0.9rem;
+  background: var(--white);
+  clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%);
+}
+
+.route li:last-child { color: var(--copper-light); }
+.route li:last-child::before { background: var(--copper-light); }
+
+@media (max-width: 56rem) {
+  .method__intro { position: static; }
+}

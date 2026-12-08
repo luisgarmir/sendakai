@@ -1,0 +1,51 @@
+.services {
+  margin-top: var(--space-5);
+  border-top: 2px solid var(--navy);
+}
+
+.service { border-bottom: 1px solid #bcc5d2; }
+
+.service summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  cursor: pointer;
+  list-style: none;
+}
+
+.service summary::-webkit-details-marker { display: none; }
+.service summary h3 { margin: 0; font-size: clamp(1.35rem, 2.8vw, 2.25rem); }
+.service summary:hover h3 { color: var(--copper-ink); }
+
+/* Signo +/− dibujado en CSS */
+.service summary::after {
+  content: '';
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  background:
+    linear-gradient(var(--copper) 0 0) center / 100% 2px no-repeat,
+    linear-gradient(var(--copper) 0 0) center / 2px 100% no-repeat;
+}
+
+.service[open] summary::after { background-size: 100% 2px, 0 0; }
+
+.service__body { padding-bottom: var(--space-5); }
+
+.service__path {
+  font: 500 1.1rem var(--font-display);
+  color: var(--copper-ink);
+}
+
+.service__body ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  column-gap: var(--space-5);
+}
+
+.service__body li {
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--line);
+}

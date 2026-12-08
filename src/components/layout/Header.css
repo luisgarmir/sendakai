@@ -1,0 +1,98 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-h);
+  gap: var(--space-4);
+}
+
+.header__brand { flex: none; margin-right: auto; }
+.header__brand .logo { width: clamp(9.5rem, 18vw, 14rem); }
+
+.lang { display: flex; }
+
+.lang button {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  font: 700 0.85rem var(--font-body);
+  color: var(--text-muted);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.lang button[aria-pressed='true'] {
+  color: var(--navy);
+  border-bottom-color: var(--copper);
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.header__nav a:not(.button) {
+  text-decoration: none;
+  padding-block: 0.5rem;
+}
+
+.header__nav a:not(.button):hover { color: var(--copper-ink); }
+
+.header__toggle { display: none; }
+
+@media (max-width: 75rem) {
+  .header__toggle {
+    order: 1;
+    display: block;
+    font: 600 1rem var(--font-body);
+    color: var(--navy);
+    background: none;
+    border: 1px solid var(--navy);
+    border-radius: var(--radius);
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+  }
+
+  .header__nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--space-2) var(--gutter) var(--space-4);
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 1.5rem 2rem -1rem rgb(17 29 48 / 0.25);
+  }
+
+  .header__nav[data-open='true'] { display: flex; }
+
+  .header__nav a:not(.button) {
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header__nav .button { margin-top: var(--space-3); }
+}
+
+@media (max-width: 26rem) {
+  .header__bar { gap: var(--space-1); }
+  .header__brand .logo { width: 8rem; }
+  .header__toggle { padding-inline: 0.65rem; }
+  .lang button { min-width: 2rem; }
+}

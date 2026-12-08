@@ -1,0 +1,31 @@
+:root {
+  /* Marca (tomados del logotipo) */
+  --navy: #111d30;
+  --navy-deep: #0a1220;
+  --copper: #c26729;
+  --copper-ink: #9a4d17;   /* cobre legible sobre fondos claros */
+  --copper-light: #eaa066; /* cobre legible sobre azul */
+
+  /* Superficies */
+  --white: #ffffff;
+  --mist: #eef1f4;
+  --line: #d5dbe3;
+  --text-muted: #47546a;
+  --on-dark-muted: #b9c4d6;
+
+  --font-display: 'Poppins', system-ui, sans-serif;
+  --font-body: 'Figtree Variable', system-ui, sans-serif;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4.5rem;
+  --section: clamp(4.5rem, 9vw, 8rem);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  --radius: 4px;
+  --header-h: 5rem;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
